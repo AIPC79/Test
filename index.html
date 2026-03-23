@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Augereau IT – Solutions Informatiques & Web</title>
+  <meta name="description" content="Augereau IT propose des services informatiques professionnels : création de sites web, infrastructure réseau, support IT et solutions sur mesure pour les entreprises." />
+  <meta property="og:title" content="Augereau IT – Solutions Informatiques & Web" />
+  <meta property="og:description" content="Création de sites web, infrastructure réseau, support IT. Des solutions modernes pour votre entreprise." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://augereau-it.fr" />
+  <link rel="canonical" href="https://augereau-it.fr" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #6C63FF;
+      --accent2: #00D4FF;
+      --dark: #0D0D1A;
+      --dark2: #13132A;
+      --card: #1A1A35;
+      --text: #E8E8F0;
+      --muted: #8888AA;
+      --gradient: linear-gradient(135deg, #6C63FF, #00D4FF);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(13,13,26,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(108,99,255,0.2);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 6%;
+    }
+    .logo {
+      font-size: 1.4rem; font-weight: 900;
+      background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-weight: 500;
+      transition: color .3s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--gradient); color: #fff; border: none;
+      padding: .6rem 1.4rem; border-radius: 50px; font-weight: 600;
+      cursor: pointer; text-decoration: none; font-size: .9rem;
+      transition: opacity .3s;
+    }
+    .nav-cta:hover { opacity: .85; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 6% 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(108,99,255,0.15); border: 1px solid rgba(108,99,255,0.4);
+      color: #a9a3ff; padding: .4rem 1.2rem; border-radius: 50px;
+      font-size: .85rem; font-weight: 600; margin-bottom: 1.5rem;
+      letter-spacing: .05em;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900;
+      line-height: 1.1; margin-bottom: 1.5rem;
+    }
+    .hero h1 span {
+      background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.15rem; color: var(--muted);
+      max-width: 560px; margin: 0 auto 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gradient); color: #fff;
+      padding: .9rem 2rem; border-radius: 50px; font-weight: 700;
+      text-decoration: none; font-size: 1rem; transition: transform .2s, opacity .3s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); opacity: .9; }
+    .btn-secondary {
+      background: transparent; color: var(--text);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: .9rem 2rem; border-radius: 50px; font-weight: 600;
+      text-decoration: none; font-size: 1rem; transition: border-color .3s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    /* STATS */
+    .stats {
+      display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+      padding: 3rem 6%;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .stat { text-align: center; }
+    .stat-number {
+      font-size: 2.2rem; font-weight: 900;
+      background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: .85rem; color: var(--muted); margin-top: .2rem; }
+
+    /* SECTIONS */
+    section { padding: 5rem 6%; }
+    .section-tag {
+      display: inline-block;
+      background: rgba(108,99,255,0.1); border: 1px solid rgba(108,99,255,0.3);
+      color: var(--accent); padding: .3rem 1rem; border-radius: 50px;
+      font-size: .8rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    h2 span {
+      background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .section-sub { color: var(--muted); max-width: 520px; margin-bottom: 3rem; }
+
+    /* SERVICES */
+    #services { background: var(--dark2); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; padding: 2rem;
+      transition: transform .3s, border-color .3s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: var(--gradient); opacity: 0; transition: opacity .3s;
+    }
+    .service-card:hover { transform: translateY(-6px); border-color: rgba(108,99,255,0.3); }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: rgba(108,99,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.2rem;
+    }
+    .service-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: .6rem; }
+    .service-card p { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+
+    /* PROCESS */
+    .process-steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem; margin-top: 1rem;
+    }
+    .step { display: flex; gap: 1rem; align-items: flex-start; }
+    .step-num {
+      min-width: 40px; height: 40px; border-radius: 50%;
+      background: var(--gradient);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: .9rem;
+    }
+    .step h4 { font-weight: 700; margin-bottom: .3rem; }
+    .step p { color: var(--muted); font-size: .88rem; }
+
+    /* CONTACT */
+    #contact { background: var(--dark2); }
+    .contact-wrapper {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+    }
+    .contact-info h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; }
+    .contact-info p { color: var(--muted); margin-bottom: 2rem; }
+    .contact-item {
+      display: flex; gap: 1rem; align-items: center; margin-bottom: 1.2rem;
+    }
+    .contact-item-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: rgba(108,99,255,0.15);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .contact-item-text span { display: block; font-size: .75rem; color: var(--muted); }
+    .contact-item-text strong { font-size: .95rem; }
+    form { display: flex; flex-direction: column; gap: 1rem; }
+    input, textarea {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: .9rem 1.2rem;
+      color: var(--text); font-family: inherit; font-size: .95rem;
+      transition: border-color .3s; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 130px; }
+    input::placeholder, textarea::placeholder { color: var(--muted); }
+    .btn-submit {
+      background: var(--gradient); color: #fff; border: none;
+      padding: 1rem; border-radius: 10px; font-weight: 700;
+      font-size: 1rem; cursor: pointer; transition: opacity .3s;
+    }
+    .btn-submit:hover { opacity: .85; }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 2rem 6%;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      color: var(--muted); font-size: .85rem;
+    }
+    footer span {
+      background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .contact-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+      .stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Augereau IT</div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Méthode</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Demander un devis</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-badge">⚡ Solutions IT & Web sur mesure</div>
+      <h1>L'informatique qui fait<br /><span>avancer votre business</span></h1>
+      <p>Création de sites web, infrastructure réseau, support IT. Des solutions modernes, rapides et adaptées à vos besoins.</p>
+      <div class="hero-btns">
+        <a href="#services" class="btn-primary">Découvrir nos services</a>
+        <a href="#contact" class="btn-secondary">Nous contacter</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-number">+50</div>
+      <div class="stat-label">Clients accompagnés</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Sur mesure</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">24h</div>
+      <div class="stat-label">Délai de réponse</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">5★</div>
+      <div class="stat-label">Satisfaction client</div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-tag">Nos services</div>
+    <h2>Ce qu'on fait <span>pour vous</span></h2>
+    <p class="section-sub">Des prestations complètes pour couvrir tous vos besoins informatiques, de la vitrine web à l'infrastructure réseau.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Création de sites web</h3>
+        <p>Sites vitrines, portfolios, e-commerce. Design moderne, responsive et optimisé SEO pour votre visibilité en ligne.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Support informatique</h3>
+        <p>Assistance technique, dépannage, maintenance de vos équipements. Intervention rapide pour minimiser vos interruptions.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔌</div>
+        <h3>Infrastructure réseau</h3>
+        <p>Installation et configuration de réseaux (switches, Wi-Fi, VPN). Des solutions fiables pour votre entreprise.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>Applications sur mesure</h3>
+        <p>Développement de CRM, outils de gestion, ticketing. Des logiciels adaptés à vos processus métier.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">☁️</div>
+        <h3>Hébergement & Domaines</h3>
+        <p>Configuration, migration et gestion de vos hébergements. Sécurité et disponibilité garanties.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Conseil & Audit IT</h3>
+        <p>Analyse de votre infrastructure existante et recommandations pour optimiser vos performances et réduire vos coûts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="section-tag">Notre méthode</div>
+    <h2>Simple, rapide, <span>efficace</span></h2>
+    <p class="section-sub">Un processus clair pour que chaque projet soit livré dans les délais, sans mauvaises surprises.</p>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h4>Analyse du besoin</h4>
+          <p>On écoute vos objectifs et contraintes pour proposer la meilleure solution.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h4>Devis détaillé</h4>
+          <p>Un devis transparent et sans surprise, adapté à votre budget.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h4>Réalisation</h4>
+          <p>Développement ou installation avec des points réguliers pour valider l'avancement.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <h4>Livraison & Suivi</h4>
+          <p>Mise en production et accompagnement post-livraison pour assurer votre autonomie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-tag">Contact</div>
+    <h2>Parlons de votre <span>projet</span></h2>
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>On est là pour vous aider</h3>
+        <p>Un projet, une question ou besoin d'un devis ? Écrivez-nous, on répond sous 24h.</p>
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div class="contact-item-text">
+            <span>Email</span>
+            <strong>contact@augereau-it.fr</strong>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <span>Localisation</span>
+            <strong>France — Intervention nationale</strong>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">⏱️</div>
+          <div class="contact-item-text">
+            <span>Disponibilité</span>
+            <strong>Lun – Ven, 9h – 18h</strong>
+          </div>
+        </div>
+      </div>
+      <form>
+        <input type="text" placeholder="Votre nom" required />
+        <input type="email" placeholder="Votre email" required />
+        <input type="text" placeholder="Sujet (ex: Création de site, Support...)" />
+        <textarea placeholder="Décrivez votre projet ou votre demande..."></textarea>
+        <button type="submit" class="btn-submit">Envoyer le message →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <span>Augereau IT</span> — Tous droits réservés · Micro-entreprise · SIRET : XXXXXXXXXXXXXXX</p>
+  </footer>
+
+</body>
+</html>
